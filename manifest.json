@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "AI Article Summarizer",
+  "description": "Ai selected text summarizer",
+
+  "version": "1.0",
+
+  "permissions": ["scripting", "activeTab", "storage"],
+
+  "action": {
+    "default_popup": "index.html",
+
+    "default_icon": {
+      "16": "public/icon1.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "options_page": "setting.html",
+
+  "host_permissions": ["<all_urls>"]
+}
